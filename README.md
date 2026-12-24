@@ -1,8 +1,8 @@
 # Autonomous Vehicle Simulation (ROS 2 + Gazebo)
 
-A camera-based self-driving car in Gazebo, built as a team project for the AIRE475 course.
+A camera-based self-driving car in Gazebo, built for the AIRE475 course.
 
-**[Watch the demo video](https://youtu.be/X3IpOCFvC6M)**
+
 
 ## Features
 - Lane keeping with a PID steering controller
@@ -10,7 +10,7 @@ A camera-based self-driving car in Gazebo, built as a team project for the AIRE4
 - Straight and curved tracks
 - Obstacle avoidance and end-of-road stopping
 
-## My contribution
+## Obstacle avoidance
 I developed the obstacle avoidance scenario:
 - Orange obstacle detection using HSV segmentation and contours
 - A finite-state machine that overrides lane following when needed
