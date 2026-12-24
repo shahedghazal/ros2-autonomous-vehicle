@@ -1,0 +1,386 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="aire475_obstacle_world">
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.5 0.8 1.0 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.3 -1</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <collision name="ground_collision">
+          <geometry>
+            <box>
+              <size>40 40 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <box>
+              <size>40 40 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.45 0.12 1</ambient>
+            <diffuse>0.12 0.45 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="road">
+      <static>true</static>
+      <link name="road_link">
+        <pose>0 0 0.05 0 0 0</pose>
+        <collision name="road_collision">
+          <geometry>
+            <box>
+              <size>6 30 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="road_visual">
+          <geometry>
+            <box>
+              <size>6 30 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.12 0.12 1</ambient>
+            <diffuse>0.12 0.12 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="left_yellow_line">
+      <static>true</static>
+      <pose>-2.85 0 0.115 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 30 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.8 0 1</ambient>
+            <diffuse>1 0.8 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="right_white_line">
+      <static>true</static>
+      <pose>2.85 0 0.115 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 30 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_1">
+      <static>true</static>
+      <pose>0 -12 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_2">
+      <static>true</static>
+      <pose>0 -8 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_3">
+      <static>true</static>
+      <pose>0 -4 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_4">
+      <static>true</static>
+      <pose>0 0 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_5">
+      <static>true</static>
+      <pose>0 4 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_6">
+      <static>true</static>
+      <pose>0 8 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dash_7">
+      <static>true</static>
+      <pose>0 12 0.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 2 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stop_line">
+      <static>true</static>
+      <pose>1.5 3 0.125 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.7 0.18 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="traffic_light_red">
+      <static>true</static>
+      <pose>2.6 8.0 0 0 0 0</pose>
+      <link name="traffic_light_link">
+        <visual name="pole">
+          <pose>0 0 1.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>3</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="housing">
+          <pose>0 0 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.45 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="red_light">
+          <pose>0 -0.25 3.55 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>1 0 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="green_light">
+          <pose>0 -0.25 2.95 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0 0.10 0 1</ambient>
+            <diffuse>0 0.10 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://vehicle</uri>
+      <name>aire475_vehicle</name>
+      <pose>1.5 -7.5 0.10 0 0 1.5708</pose>
+    </include>
+    <model name="traffic_light_green">
+      <static>true</static>
+      <pose>50 50 -5 0 0 0</pose>
+      <link name="traffic_light_link">
+        <visual name="pole">
+          <pose>0 0 1.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>3</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="housing">
+          <pose>0 0 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.45 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="red_light">
+          <pose>0 -0.25 3.55 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.10 0 0 1</ambient>
+            <diffuse>0.10 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="green_light">
+          <pose>0 -0.25 2.95 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 1 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="road_obstacle">
+      <static>true</static>
+      <pose>2.10 10.80 0.45 0 0 0</pose>
+      <link name="obstacle_link">
+        <collision name="obstacle_collision">
+          <geometry>
+            <box>
+              <size>0.70 0.65 0.90</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="obstacle_visual">
+          <geometry>
+            <box>
+              <size>0.70 0.65 0.90</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.20 0.0 1</ambient>
+            <diffuse>1.0 0.20 0.0 1</diffuse>
+            <emissive>0.25 0.025 0.0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

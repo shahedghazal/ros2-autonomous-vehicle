@@ -1,0 +1,1442 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="aire475_curved_world">
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.5 0.8 1.0 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.3 -1</direction>
+    </light>
+    <model name="curved_ground">
+      <static>true</static>
+      <pose>0 5 -0.05 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>80 80 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>80 80 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.42 0.08 1</ambient>
+            <diffuse>0.08 0.42 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_00">
+      <static>true</static>
+      <pose>0.00000 -14.00000 0 0 0 0.0000000</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_01">
+      <static>true</static>
+      <pose>0.00000 -12.00000 0 0 0 0.0000000</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_02">
+      <static>true</static>
+      <pose>0.00000 -10.00000 0 0 0 0.0000000</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_03">
+      <static>true</static>
+      <pose>-0.03490 -8.00061 0 0 0 0.0349066</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_04">
+      <static>true</static>
+      <pose>-0.13956 -6.00365 0 0 0 0.0698132</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_05">
+      <static>true</static>
+      <pose>-0.31384 -4.01157 0 0 0 0.1047198</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_06">
+      <static>true</static>
+      <pose>-0.55754 -2.02678 0 0 0 0.1396263</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_07">
+      <static>true</static>
+      <pose>-0.87036 -0.05170 0 0 0 0.1745329</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_08">
+      <static>true</static>
+      <pose>-1.21766 1.91791 0 0 0 0.1745329</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_09">
+      <static>true</static>
+      <pose>-1.53048 3.89299 0 0 0 0.1396263</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_10">
+      <static>true</static>
+      <pose>-1.77418 5.87778 0 0 0 0.1047198</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_11">
+      <static>true</static>
+      <pose>-1.94847 7.86986 0 0 0 0.0698132</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_12">
+      <static>true</static>
+      <pose>-2.05312 9.86682 0 0 0 0.0349066</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_13">
+      <static>true</static>
+      <pose>-2.08802 11.86621 0 0 0 0.0000000</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_14">
+      <static>true</static>
+      <pose>-2.05312 13.86560 0 0 0 -0.0349066</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_15">
+      <static>true</static>
+      <pose>-1.94847 15.86256 0 0 0 -0.0698132</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_16">
+      <static>true</static>
+      <pose>-1.77418 17.85464 0 0 0 -0.1047198</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_17">
+      <static>true</static>
+      <pose>-1.53048 19.83943 0 0 0 -0.1396263</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_18">
+      <static>true</static>
+      <pose>-1.28678 21.82422 0 0 0 -0.1047198</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_19">
+      <static>true</static>
+      <pose>-1.11249 23.81631 0 0 0 -0.0698132</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_20">
+      <static>true</static>
+      <pose>-1.00784 25.81326 0 0 0 -0.0349066</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_road_segment_21">
+      <static>true</static>
+      <pose>-0.97294 27.81265 0 0 0 0.0000000</pose>
+      <link name="road_link">
+        <visual name="road_surface">
+          <pose>0 0 0.008 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.0 2.16 0.016</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.06 0.06 0.07 1</ambient>
+            <diffuse>0.06 0.06 0.07 1</diffuse>
+          </material>
+        </visual>
+        <visual name="yellow_left_boundary">
+          <pose>-2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.82 0 1</ambient>
+            <diffuse>1 0.82 0 1</diffuse>
+            <emissive>0.18 0.14 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="white_right_boundary">
+          <pose>2.85 0 0.023 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 2.12 0.018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+        <visual name="dashed_centre_line">
+          <pose>0 0 0.025 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.90 0.020</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.18 0.18 0.18 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="curved_stop_line">
+      <static>true</static>
+      <pose>0.60685 0.20877 0 0 0 0.1745329</pose>
+      <link name="stop_line_link">
+        <visual name="stop_line_visual">
+          <pose>0 0 0.032 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.60 0.30 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <emissive>0.22 0.22 0.22 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="traffic_light_red">
+      <static>true</static>
+      <pose>2.52461 2.57778 0 0 0 0</pose>
+      <link name="traffic_light_link">
+        <visual name="pole">
+          <pose>0 0 1.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>3</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="housing">
+          <pose>0 0 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.45 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="red_light">
+          <pose>0 -0.25 3.55 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>1 0 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="green_light">
+          <pose>0 -0.25 2.95 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0 0.10 0 1</ambient>
+            <diffuse>0 0.10 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="traffic_light_green">
+      <static>true</static>
+      <pose>50 50 -5 0 0 0</pose>
+      <link name="traffic_light_link">
+        <visual name="pole">
+          <pose>0 0 1.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.08</radius>
+              <length>3</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="housing">
+          <pose>0 0 3.25 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.45 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="red_light">
+          <pose>0 -0.25 3.55 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.10 0 0 1</ambient>
+            <diffuse>0.10 0 0 1</diffuse>
+            <emissive>0 0 0 1</emissive>
+          </material>
+        </visual>
+        <visual name="green_light">
+          <pose>0 -0.25 2.95 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 1 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://vehicle</uri>
+      <name>aire475_vehicle</name>
+      <pose>1.5 -14.1 0.10 0 0 1.5708</pose>
+    </include>
+  </world>
+</sdf>
